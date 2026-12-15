@@ -13,6 +13,7 @@ The merge is additive and non-destructive: overlay entries attach to their event
 under an `enrichment` key. Base fields are never overwritten — an overlay that
 tries is a bug, and the build says so rather than silently winning.
 """
+import argparse
 import json, pathlib, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -78,7 +79,7 @@ def prerender(data):
             + "".join(arts) + "</div></section>")
 
 
-def main() -> int:
+def main(local_preview=False) -> int:
     if not BASE.exists():
         print(f"missing dating layer: {BASE} — run tools/timeline-extract.py", file=sys.stderr)
         return 1
@@ -149,6 +150,8 @@ def main() -> int:
             .replace("__PRERENDER__", prerender(data))
             .replace("__SPAN_START__", str(start))
             .replace("__CENTURIES_CAP__", centuries))
+    if local_preview:
+        html = html.replace('href="https://advanced-rediscovery.com', 'href="http://127.0.0.1:3100')
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(html)
 
@@ -184,4 +187,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    parser = argparse.ArgumentParser(description="Build the timeline viewer.")
+    parser.add_argument("--local-preview", action="store_true", help="Link to the journal preview on port 3100.")
+    raise SystemExit(main(local_preview=parser.parse_args().local_preview))

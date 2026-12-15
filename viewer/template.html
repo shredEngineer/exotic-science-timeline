@@ -30,13 +30,13 @@
 @font-face{font-family:"Source Sans 3";src:url("assets/fonts/SourceSans3-Bold.woff2")format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Fira Code";src:url("assets/fonts/FiraCode-Regular.woff2")format("woff2");font-weight:400;font-display:swap}
 
+@font-face{font-family:Merriweather;src:url("assets/fonts/Merriweather-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 :root{
-  --background:hsl(216 60% 9.8%); --foreground:hsl(0 0% 96%);
-  --card:hsl(214 50% 10%); --card-subtle:hsl(214 40% 14%);
-  --primary:hsl(21 100% 55%); --secondary:hsl(189 100% 50%);
-  --secondary-muted:hsl(189 50% 30%);
-  --muted-foreground:hsl(0 0% 60%); --dim:#8899AA;
-  --border:hsl(214 30% 18%); --radius:0.5rem;
+  --background:#0a1628; --foreground:#f3efe6;
+  --card:#101f30; --card-subtle:#17293b;
+  --primary:#ffac76; --secondary:#91c8d0; --secondary-muted:#507d87;
+  --muted-foreground:#b0bdc9; --dim:#b0bdc9; --border:#354254; --radius:.22rem;
+  --font-serif:Merriweather,Georgia,serif;
   --font-heading:"Exo 2",system-ui,sans-serif;
   --font-body:"Source Sans 3",system-ui,sans-serif;
   --font-mono:"Fira Code",ui-monospace,monospace;
@@ -53,69 +53,38 @@ h1,h2,h3{font-family:var(--font-heading);font-weight:700;line-height:1.15;margin
 a{color:var(--secondary);text-decoration:none}
 a:hover{text-decoration:underline}
 code,.mono{font-family:var(--font-mono);font-size:.85em}
-.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
-
-/* ---------- header: matches the main site ---------- */
-header.site{position:sticky;top:0;z-index:50;transition:top .3s}
-header.site.scrolled{top:1rem}
-header.site .bar{transition:all .3s;background:hsl(216 60% 9.8% / .8);
-  border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
-header.site.scrolled .bar{margin:0 1rem;border:1px solid var(--border);border-bottom:1px solid var(--border);
-  border-radius:999px;box-shadow:0 10px 30px hsl(216 60% 4% / .5)}
-@media(min-width:768px){header.site.scrolled .bar{margin:0 5rem}}
-header.site nav{display:flex;align-items:center;justify-content:space-between;
-  transition:all .3s;padding:1.5rem 1.5rem 1.4375rem}
-@media(min-width:1024px){header.site nav{padding-left:2rem;padding-right:2rem}}
-header.site.scrolled nav{padding:.75rem .75rem .6875rem}
-@media(min-width:1024px){header.site.scrolled nav{padding-left:1.5rem;padding-right:1.5rem}}
-.hgroup{display:flex;align-items:center;gap:1.5rem}
-.hbrand{display:flex;align-items:center;color:var(--foreground);transition:color .3s}
-.hbrand:hover{color:var(--primary);text-decoration:none}
-.hbrand img{position:relative;left:-7px;border-radius:.5rem;width:40px;height:40px;transition:all .5s}
-header.site.scrolled .hbrand img{width:32px;height:32px}
-.hbrand span{margin-left:.5rem;font-family:var(--font-heading);font-weight:600;
-  line-height:1.5rem;font-size:.875rem;transition:all .3s}
-header.site.scrolled .hbrand span{font-size:.75rem}
-/* the site nav stays reachable on every width — hiding it below the desktop
-   breakpoint left phones with no way out of this page at all */
-.hnav{display:flex;align-items:center;gap:1.5rem;margin-left:1rem;list-style:none;padding:0;margin-block:0}
-@media(max-width:900px){
-  .hgroup{gap:.75rem}
-  .hnav{gap:.9rem;margin-left:0}
-  .hnav a{font-size:.8rem}
+.wrap,header.site nav,footer.site .inner{width:min(72rem,calc(100% - clamp(2.5rem,8vw,8rem)));margin-inline:auto}
+header.site{border-bottom:1px solid var(--border)}
+.hgroup,.hbrand,.hnav,.jump{display:flex;align-items:center}
+.hgroup{justify-content:space-between;gap:1rem;min-height:4.5rem}
+.hbrand{gap:.75rem;font:600 1.16rem var(--font-heading);letter-spacing:-.025em;color:var(--foreground)}
+.hbrand img{width:36px;height:36px;border-radius:.25rem}
+.hnav{gap:1.75rem;list-style:none;padding:0;margin:0}
+.hnav a,.jump a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted-foreground)}
+.hnav a[aria-current],.hnav a:hover,.jump a:hover{text-decoration:underline;text-underline-offset:.4em;color:var(--foreground)}
+.hero{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);column-gap:clamp(2rem,6vw,5rem);padding:clamp(2rem,5vw,4rem) 0}
+.hero-copy{align-self:center}
+.hero h1,.sec-head h2,.blockhead h3{font-family:var(--font-serif);font-weight:400;letter-spacing:-.045em;text-wrap:balance}
+.hero h1{font-size:clamp(2.4rem,4.4vw,4.1rem);line-height:1.12;max-width:22ch;margin:.65rem 0 1rem}
+.hero h1 em{color:var(--primary);font-family:Georgia,serif}
+.eyebrow{font:400 .69rem var(--font-mono);text-transform:uppercase;letter-spacing:.13em;color:var(--secondary)}
+.lede,.note{max-width:70ch;color:var(--muted-foreground);margin:.7rem 0;font-size:1.05rem}
+.note{font-size:.94rem}
+.lede strong,.note strong{color:var(--foreground)}
+.jump{gap:1.5rem;margin-top:.7rem}
+.jump a{color:var(--primary);font-weight:600}
+.stats{align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1rem}
+.stat{border-top:1px solid var(--border);padding-top:.75rem}
+.stat b{font:400 clamp(1.7rem,3vw,2.4rem) var(--font-serif);letter-spacing:-.04em;color:var(--primary)}
+.stat .range{font-size:clamp(1rem,1.7vw,1.45rem);white-space:nowrap}
+.stat span{color:var(--muted-foreground)}
+.stat>span{display:block;font-size:.92rem}
+@media(max-width:760px){
+  .hgroup{align-items:flex-start;flex-direction:column;gap:0;padding-top:.7rem}
+  .hnav{flex-wrap:wrap;column-gap:1.15rem;font-size:.95rem}
+  .hero{grid-template-columns:1fr;row-gap:1.2rem}
+  .stats{gap:.8rem 1.2rem}
 }
-@media(max-width:560px){
-  .hbrand span{display:none}       /* the mark carries the brand at this width */
-  .hnav a{font-size:.78rem}
-}
-.hnav a{font-size:.875rem;font-weight:400;color:var(--foreground);transition:color .3s}
-.hnav a:hover{color:var(--primary);text-decoration:none}
-
-/* ---------- hero ---------- */
-.hero{padding:clamp(2.5rem,6vw,4.5rem) 0 2rem}
-.hero h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.02em;max-width:26ch;text-wrap:balance}
-.nb{white-space:nowrap}  /* an inline-block is a break opportunity; the comma must not orphan */
-.grad{display:inline-block;background:linear-gradient(135deg,var(--secondary-muted),var(--secondary));
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.lede{margin-top:1.15rem;max-width:74ch;font-size:clamp(1rem,1.6vw,1.15rem);color:hsl(0 0% 88%)}
-.lede strong{color:var(--foreground)}
-.note{margin-top:1rem;max-width:82ch;color:var(--muted-foreground);font-size:.95rem}
-
-.jump{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
-.jump a{display:inline-flex;align-items:center;border-radius:999px;background:var(--primary);
-  color:hsl(216 60% 9.8%);padding:.55rem 1.15rem;font-size:.78rem;font-weight:600;
-  text-transform:uppercase;letter-spacing:.16em;box-shadow:0 8px 20px hsl(216 60% 4% / .45);
-  transition:all .3s}
-.jump a:hover{background:hsl(21 100% 50%);transform:translateY(-2px);
-  box-shadow:0 12px 26px hsl(216 60% 4% / .55);text-decoration:none}
-.stats{display:grid;gap:.75rem;margin:2rem 0 0;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem}
-.stat b{display:block;font-family:var(--font-heading);font-size:1.7rem;color:var(--primary);
-  line-height:1.1;white-space:nowrap}
-.stat b.range{font-size:clamp(1.15rem,2.4vw,1.7rem)}
-.stat b .sep{color:var(--muted-foreground);font-weight:400;white-space:nowrap}
-.stat > span{display:block;margin-top:.25rem;color:var(--muted-foreground);font-size:.85rem}
-.stat b .sep{display:inline}
 
 /* ---------- sections ---------- */
 section{padding:clamp(2rem,5vw,3.25rem) 0;border-top:1px solid var(--border)}
@@ -192,7 +161,7 @@ a.chip:hover{border-color:var(--primary);color:var(--primary);text-decoration:no
 .ref.bare td{padding:.45rem 0;border-bottom:1px solid hsl(214 30% 18% / .4)}
 .ref.bare tr:last-child td{border-bottom:0}
 .ref.bare td:first-child{padding-right:1.2rem;color:var(--muted-foreground);white-space:nowrap}
-.reftables{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.reftables{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
 
 /* ---------- chart ---------- */
 .chartbox{border:1px solid var(--border);border-radius:var(--radius);background:var(--card);
@@ -300,7 +269,7 @@ a.chip:hover{border-color:var(--primary);color:var(--primary);text-decoration:no
 .recordtable thead tr:first-child th:last-child{border-top-right-radius:var(--radius)}
 .recordtable tbody tr:last-child td:first-child{border-bottom-left-radius:var(--radius)}
 .recordtable tbody tr:last-child td:last-child{border-bottom-right-radius:var(--radius)}
-.recordtable thead th{position:sticky;top:var(--hdrh,56px);z-index:3;background:var(--card-subtle);
+.recordtable thead th{position:sticky;top:0;z-index:3;background:var(--card-subtle);
   text-align:left;font-family:var(--font-heading);font-weight:600;font-size:.74rem;
   letter-spacing:.05em;text-transform:uppercase;color:var(--muted-foreground);
   padding:.6rem .7rem;border-bottom:1px solid var(--border);
@@ -434,6 +403,24 @@ button.tri{background:none;border:0;color:inherit;font:inherit;cursor:pointer;pa
 #prerender h3{font-size:1rem;margin-bottom:.3rem}
 #prerender p,#prerender li{font-size:.88rem;color:var(--muted-foreground)}
 #prerender ul{margin:.3rem 0 .2rem 1.2rem;padding:0}
+
+.sec-head h2{font-size:clamp(1.8rem,3.2vw,2.8rem)}
+.blockhead h3{font-size:clamp(1.3rem,2vw,1.75rem);color:var(--foreground)}
+.chartbox{padding:clamp(.65rem,1.6vw,1.25rem);border-top-color:var(--secondary-muted)}
+.tl .gridline{stroke:var(--border)}
+.chip,.filterbar button{border-radius:3px}
+.controls input[type=search]{background:var(--card);border-color:var(--border);min-height:42px}
+footer.site{background:var(--card);border-color:var(--border);padding:2.5rem 0}
+footer.site .inner{max-width:72rem}
+.fhead{align-items:flex-start;gap:.25rem;text-align:left;margin-bottom:.75rem}
+.fhead .name{font:400 1.5rem var(--font-serif);color:var(--foreground)}
+.fdonate,.fsocial,.flegal{justify-content:flex-start}
+.fdonate{margin-bottom:1.25rem}
+.fdonate a{padding:0;border:0;background:none}
+.fdisclaim,.pin{text-align:left;margin-left:0;color:var(--muted-foreground)}
+.fsocial{border-bottom:1px solid var(--border);padding-bottom:1.5rem}
+:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ref tr.hit,.recordtable tbody tr.row.flash{animation:none}}
 </style>
 </head>
 <body id="top">
@@ -441,14 +428,14 @@ button.tri{background:none;border:0;color:inherit;font:inherit;cursor:pointer;pa
 <header class="site" id="hdr"><div class="bar"><nav aria-label="Global">
   <div class="hgroup">
     <a class="hbrand" href="https://advanced-rediscovery.com">
-      <img src="assets/logo.webp" alt="Advanced Rediscovery" width="40" height="40">
+      <img src="assets/logo.webp" alt="" width="40" height="40">
       <span>Advanced Rediscovery</span>
     </a>
     <ul class="hnav">
-      <li><a href="https://news.advanced-rediscovery.com/" target="_blank" rel="noopener noreferrer">Newsletter</a></li>
-      <li><a href="https://advanced-rediscovery.com/research">Research</a></li>
+      <li><a href="https://advanced-rediscovery.com/research">Publications</a></li>
       <li><a href="https://advanced-rediscovery.com/simulators">Simulators</a></li>
       <li><a href="#top" aria-current="page">Timeline</a></li>
+      <li><a href="https://news.advanced-rediscovery.com/" target="_blank" rel="noopener noreferrer">Newsletter ↗</a></li>
     </ul>
   </div>
 </nav></div></header>
@@ -456,15 +443,18 @@ button.tri{background:none;border:0;color:inherit;font:inherit;cursor:pointer;pa
 <div class="wrap">
 
 <div class="hero">
-  <h1>__CENTURIES_CAP__ centuries of <span class="nb"><span class="grad">anomaly claims</span>,</span> graded by evidence.</h1>
+  <div class="hero-copy"><span class="eyebrow">Exotic Science Timeline</span>
+  <h1>__CENTURIES_CAP__ centuries of <em>anomaly claims,</em> graded by evidence.</h1>
   <p class="lede">People have been reporting machines that run without fuel, weights that change on a scale, and heat that no chemistry accounts for — <strong>since __SPAN_START__</strong>. This is the record of those reports, and of <strong>how well each one was documented</strong>.</p>
   <p class="note">It takes no position on whether any effect is real. Every entry is graded on six ordered axes by <a href="https://github.com/shredEngineer/eqo"><strong>EQO</strong></a>, an open standard that puts orthodox and heterodox cases in one vocabulary and forbids itself a credibility score — it assigns coordinates, never verdicts.</p>
-  <div class="stats" id="stats"></div>
+
   <nav class="jump" aria-label="On this page">
     <a href="#record">Timeline</a>
     <a href="#method">Method</a>
     <a href="#about">About</a>
   </nav>
+  </div>
+  <div class="stats" id="stats"></div>
 </div>
 
 <section id="record">
@@ -803,18 +793,6 @@ document.addEventListener("focusin",ev=>{
 });
 document.addEventListener("focusout",ev=>{ if(ev.target.closest&&ev.target.closest("[data-tip]")) tipHide(); });
 document.addEventListener("keydown",ev=>{ if(ev.key==="Escape") tipHide(); });
-
-/* header shrink, matching the main site */
-const hdr=document.getElementById("hdr");
-function syncHdr(){
-  hdr.classList.toggle("scrolled",scrollY>0);
-  // the bar shrinks and detaches into a pill; the table header must follow it
-  document.documentElement.style.setProperty("--hdrh",
-    Math.round(hdr.getBoundingClientRect().bottom)+"px");
-}
-addEventListener("scroll",syncHdr,{passive:true});
-addEventListener("resize",syncHdr);
-syncHdr(); setTimeout(syncHdr,350);   // again once the shrink transition settles
 
 /* ---------- stats ---------- */
 (function(){
