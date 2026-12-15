@@ -38,6 +38,7 @@ python3 tools/check-persons.py       # publication gate: named persons
 python3 tools/check-coordinates.py   # publication gate: standard conformance
 python3 tools/timeline-extract.py    # corpus -> derived/timeline.json
 python3 tools/build.py               # -> dist/index.html
+python3 tools/build.py --local-preview   # same, with the navigation pointing at a local main site (127.0.0.1:3100)
 ```
 
 The output is a single self-contained file: all data inlined, no external dependencies for rendering. The only network request is a cookieless, self-hosted analytics beacon — without it the page works unchanged, offline included, and can be archived by saving one file.
